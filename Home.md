@@ -26,10 +26,13 @@ It helps developers break their APIs on purpose before someone else does.
 
 - inspect the operations in the spec
 - generate replayable negative test cases
+- generate schema-aware mutation attacks from declared constraints
 - optionally chain setup requests into replayable workflow attacks
 - load auth/session plugins for bearer tokens, login flows, and shared sessions
 - run those attacks against a live base URL
 - produce a Markdown report that highlights suspicious outcomes
+- verify findings for CI gating
+- promote qualifying findings back into a reusable regression suite
 
 The initial focus is narrow by design:
 
@@ -45,12 +48,17 @@ The initial focus is narrow by design:
 - missing required query/header parameters
 - wrong-type parameter values
 - invalid enum values
+- below-minimum and above-maximum numeric values
+- too-short and too-long string values
+- too-few and too-many array items
+- invalid `uuid`, `email`, `date`, `date-time`, and `uri` formats
+- unexpected JSON properties and missing required JSON properties
 - missing request bodies
 - malformed JSON bodies
 - missing auth headers or query credentials when the spec declares security
 - opt-in setup-plus-terminal workflow attacks that reuse extracted response values
 
-This is not a full fuzzing engine yet. It is a structured attack generator and runner.
+This is not a full fuzzing engine yet. It is a structured attack generator, runner, and CI gate.
 
             ## Quick start
 

@@ -17,25 +17,31 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-Inspect the sample spec:
+Inspect the sample specs:
 
 ```bash
 knives-out inspect examples/openapi/petstore.yaml
+knives-out inspect examples/openapi/storefront.yaml --tag orders
 ```
 
 Generate attacks:
 
 ```bash
 knives-out generate examples/openapi/petstore.yaml --out attacks.json
+knives-out generate examples/openapi/storefront.yaml --tag orders --out attacks.json
 ```
 
 Opt in to built-in stateful workflows:
 
 ```bash
-knives-out generate examples/openapi/petstore.yaml \
+knives-out generate examples/openapi/storefront.yaml \
+  --tag orders \
   --auto-workflows \
   --out attacks.json
 ```
+
+The checked-in `examples/openapi/storefront.yaml` demonstrates exact tag/path filters, schema
+constraints, and a producer/consumer workflow chain via `createDraftOrder` -> `getDraftOrder`.
 
 Run them against a live API:
 
@@ -65,4 +71,10 @@ Verify findings against the default CI policy:
 
 ```bash
 knives-out verify results.json
+```
+
+Promote qualifying findings back into a reusable regression suite:
+
+```bash
+knives-out promote results.json --attacks attacks.json --out regression-attacks.json
 ```

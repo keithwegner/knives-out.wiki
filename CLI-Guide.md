@@ -15,6 +15,14 @@ knives-out inspect path/to/openapi.yaml
 `inspect` surfaces preflight warnings for spec gaps such as missing request schemas, vague
 security declarations, and broken `$ref` pointers.
 
+You can filter inspection to exact tags or paths:
+
+```bash
+knives-out inspect examples/openapi/storefront.yaml \
+  --tag orders \
+  --path /draft-orders/{draftId}
+```
+
 ### `generate`
 
 Builds an `AttackSuite` JSON file from an OpenAPI document.
@@ -44,6 +52,19 @@ knives-out generate path/to/openapi.yaml \
   --out attacks.json
 ```
 
+Filters are also available during generation:
+
+```bash
+knives-out generate examples/openapi/storefront.yaml \
+  --tag orders \
+  --path /draft-orders/{draftId} \
+  --out attacks.json
+```
+
+When the spec declares constraints, `generate` now emits additive schema-aware mutations such as
+`below_minimum`, `too_long`, `too_many_items`, `invalid_format`,
+`unexpected_property`, and `missing_required_property`.
+
 ### `run`
 
 Executes a saved attack suite against a base URL.
@@ -69,6 +90,16 @@ knives-out run attacks.json \
   --base-url http://localhost:8000 \
   --auth-plugin env-bearer \
   --auth-plugin-module examples/auth_plugins/login_bearer.py \
+  --out results.json
+```
+
+Run-time filters match the same exact tag/path semantics:
+
+```bash
+knives-out run attacks.json \
+  --base-url http://localhost:8000 \
+  --tag orders \
+  --path /draft-orders/{draftId} \
   --out results.json
 ```
 
@@ -102,4 +133,24 @@ knives-out verify results.json \
   --baseline previous-results.json \
   --min-severity high \
   --min-confidence medium
+```
+
+### `promote`
+
+Turns qualifying findings from `results.json` back into a replayable `AttackSuite`.
+
+```bash
+knives-out promote results.json \
+  --attacks attacks.json \
+  --out regression-attacks.json
+```
+
+For baseline-aware regression promotion, pass the same prior `results.json` you would use with
+`verify`:
+
+```bash
+knives-out promote results.json \
+  --attacks attacks.json \
+  --baseline previous-results.json \
+  --out regression-attacks.json
 ```
