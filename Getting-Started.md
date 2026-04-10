@@ -61,6 +61,15 @@ knives-out run attacks.json \
   --out results.json
 ```
 
+Or execute the same suite across named profiles:
+
+```bash
+knives-out run attacks.json \
+  --base-url http://localhost:8000 \
+  --profile-file examples/auth_profiles/anonymous-user-admin.yml \
+  --out results.json
+```
+
 Create a Markdown report:
 
 ```bash
