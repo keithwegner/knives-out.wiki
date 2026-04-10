@@ -1,0 +1,68 @@
+# Getting Started
+
+            Project wiki: [GitHub Wiki](https://github.com/keithwegner/knives-out/wiki)
+
+`knives-out` is a CLI for adversarial API testing from OpenAPI specs.
+
+It helps developers break their APIs on purpose before someone else does.
+
+
+            This page tracks the canonical quick-start flow from the repository README.
+
+            ## Quick start
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+```
+
+Inspect the sample spec:
+
+```bash
+knives-out inspect examples/openapi/petstore.yaml
+```
+
+Generate attacks:
+
+```bash
+knives-out generate examples/openapi/petstore.yaml --out attacks.json
+```
+
+Opt in to built-in stateful workflows:
+
+```bash
+knives-out generate examples/openapi/petstore.yaml \
+  --auto-workflows \
+  --out attacks.json
+```
+
+Run them against a live API:
+
+```bash
+knives-out run attacks.json \
+  --base-url http://localhost:8000 \
+  --header "Authorization: Bearer dev-token" \
+  --out results.json
+```
+
+Or load an auth/session plugin when static headers are not enough:
+
+```bash
+knives-out run attacks.json \
+  --base-url http://localhost:8000 \
+  --auth-plugin-module examples/auth_plugins/login_bearer.py \
+  --out results.json
+```
+
+Create a Markdown report:
+
+```bash
+knives-out report results.json --out report.md
+```
+
+Verify findings against the default CI policy:
+
+```bash
+knives-out verify results.json
+```
