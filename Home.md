@@ -29,6 +29,7 @@ It helps developers break their APIs on purpose before someone else does.
 - generate schema-aware mutation attacks from declared constraints
 - optionally chain setup requests into replayable workflow attacks
 - generate GraphQL query and mutation attacks from SDL or introspection output
+- load built-in auth configs for common bearer-token and session-cookie flows
 - load auth/session plugins for bearer tokens, login flows, and shared sessions
 - execute the same suite across named auth profiles and compare their outcomes
 - run those attacks against a live base URL

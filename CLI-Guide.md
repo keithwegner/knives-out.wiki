@@ -95,7 +95,16 @@ knives-out run attacks.json \
   --out results.json
 ```
 
-You can also load auth/session plugins from entry points or local modules:
+You can also use a built-in auth config for common bearer/session flows:
+
+```bash
+knives-out run attacks.json \
+  --base-url http://localhost:8000 \
+  --auth-config examples/auth_configs/client-credentials.yml \
+  --out results.json
+```
+
+Or load a custom auth/session plugin from entry points or local modules:
 
 ```bash
 knives-out run attacks.json \
@@ -117,9 +126,10 @@ knives-out run attacks.json \
 ```
 
 Each profile can contribute its own headers, query params, entry-point plugins, or local
-`auth_plugin_modules`. Multi-profile runs aggregate per-profile outcomes into one `results.json`
-and add auth comparison findings such as `anonymous_access` and `authorization_inversion` when
-those differences are strong enough to infer safely.
+`auth_plugin_modules`, and can optionally reference a named built-in auth config with
+`auth_config`. Multi-profile runs aggregate per-profile outcomes into one `results.json` and add
+auth comparison findings such as `anonymous_access` and `authorization_inversion` when those
+differences are strong enough to infer safely.
 
 Run-time filters match the same exact tag/path semantics:
 

@@ -62,7 +62,17 @@ knives-out run attacks.json \
   --out results.json
 ```
 
-Or load an auth/session plugin when static headers are not enough:
+Or use a built-in auth config when static headers are not enough:
+
+```bash
+knives-out run attacks.json \
+  --base-url http://localhost:8000 \
+  --auth-config examples/auth_configs/user-admin.yml \
+  --auth-profile user \
+  --out results.json
+```
+
+Or move up to a custom plugin when the built-in config strategies are not enough:
 
 ```bash
 knives-out run attacks.json \
