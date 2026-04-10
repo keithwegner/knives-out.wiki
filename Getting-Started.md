@@ -76,6 +76,12 @@ Create a Markdown report:
 knives-out report results.json --out report.md
 ```
 
+Or render an HTML report with an artifact index for CI review:
+
+```bash
+knives-out report results.json --format html --artifact-root artifacts --out report.html
+```
+
 Verify findings against the default CI policy:
 
 ```bash
