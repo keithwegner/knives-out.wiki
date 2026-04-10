@@ -22,12 +22,13 @@ It helps developers break their APIs on purpose before someone else does.
 
             ## What it does
 
-            Given an OpenAPI document, `knives-out` can:
+            Given an OpenAPI or GraphQL schema, `knives-out` can:
 
 - inspect the operations in the spec
 - generate replayable negative test cases
 - generate schema-aware mutation attacks from declared constraints
 - optionally chain setup requests into replayable workflow attacks
+- generate GraphQL query and mutation attacks from SDL or introspection output
 - load auth/session plugins for bearer tokens, login flows, and shared sessions
 - execute the same suite across named auth profiles and compare their outcomes
 - run those attacks against a live base URL
@@ -39,7 +40,7 @@ It helps developers break their APIs on purpose before someone else does.
 
 The initial focus is narrow by design:
 
-- OpenAPI input
+- OpenAPI and GraphQL input
 - replayable JSON artifacts
 - deterministic attack generation
 - CI-friendly output
@@ -60,6 +61,7 @@ The initial focus is narrow by design:
 - malformed JSON bodies
 - missing auth headers or query credentials when the spec declares security
 - opt-in setup-plus-terminal workflow attacks that reuse extracted response values
+- GraphQL variable type coercion, required-variable removal, and invalid enum values
 
 This is not a full fuzzing engine yet. It is a structured attack generator, runner, and CI gate.
 

@@ -22,6 +22,7 @@ Inspect the sample specs:
 ```bash
 knives-out inspect examples/openapi/petstore.yaml
 knives-out inspect examples/openapi/storefront.yaml --tag orders
+knives-out inspect examples/graphql/library.graphql
 ```
 
 Generate attacks:
@@ -29,6 +30,15 @@ Generate attacks:
 ```bash
 knives-out generate examples/openapi/petstore.yaml --out attacks.json
 knives-out generate examples/openapi/storefront.yaml --tag orders --out attacks.json
+knives-out generate examples/graphql/library.graphql --out graphql-attacks.json
+```
+
+If your GraphQL endpoint is not `/graphql`, pass it during inspection or generation:
+
+```bash
+knives-out generate examples/graphql/library.graphql \
+  --graphql-endpoint /api/graphql \
+  --out graphql-attacks.json
 ```
 
 Opt in to built-in stateful workflows:

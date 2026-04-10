@@ -6,10 +6,16 @@
 
 ### `inspect`
 
-Shows a summary of operations discovered in an OpenAPI document.
+Shows a summary of operations discovered in an OpenAPI document or GraphQL schema.
 
 ```bash
 knives-out inspect path/to/openapi.yaml
+```
+
+GraphQL SDL or introspection JSON works too:
+
+```bash
+knives-out inspect examples/graphql/library.graphql --graphql-endpoint /graphql
 ```
 
 `inspect` surfaces preflight warnings for spec gaps such as missing request schemas, vague
@@ -25,10 +31,16 @@ knives-out inspect examples/openapi/storefront.yaml \
 
 ### `generate`
 
-Builds an `AttackSuite` JSON file from an OpenAPI document.
+Builds an `AttackSuite` JSON file from an OpenAPI document or GraphQL schema.
 
 ```bash
 knives-out generate path/to/openapi.yaml --out attacks.json
+```
+
+GraphQL SDL or introspection JSON uses the same command:
+
+```bash
+knives-out generate examples/graphql/library.graphql --out graphql-attacks.json
 ```
 
 `generate` echoes the same preflight warnings as `inspect` because many CI flows skip an explicit
