@@ -33,6 +33,7 @@ It helps developers break their APIs on purpose before someone else does.
 - produce a Markdown report that highlights suspicious outcomes
 - verify findings for CI gating
 - promote qualifying findings back into a reusable regression suite
+- suppress or triage known findings so CI stays focused on active risk
 
 The initial focus is narrow by design:
 

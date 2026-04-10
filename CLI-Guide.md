@@ -118,6 +118,9 @@ and persisting findings:
 knives-out report results.json --baseline previous-results.json --out report.md
 ```
 
+If `.knives-out-ignore.yml` exists in the repo root, `report` will automatically show suppressed
+findings separately. You can also point at another file explicitly with `--suppressions path/to.yml`.
+
 ### `verify`
 
 Checks a results JSON file against a CI policy and exits non-zero when the policy fails.
@@ -134,6 +137,9 @@ knives-out verify results.json \
   --min-severity high \
   --min-confidence medium
 ```
+
+`verify` also auto-loads `.knives-out-ignore.yml` when present, so known accepted findings do not
+fail CI. Use `--suppressions path/to.yml` when you want a different file.
 
 ### `promote`
 
@@ -153,4 +159,36 @@ knives-out promote results.json \
   --attacks attacks.json \
   --baseline previous-results.json \
   --out regression-attacks.json
+```
+
+`promote` uses the same suppression behavior as `verify`, so suppressed findings stay out of the
+generated regression suite.
+
+### `triage`
+
+Generates review-ready suppression entries for the current active findings.
+
+```bash
+knives-out triage results.json --out .knives-out-ignore.yml
+```
+
+If the output file already exists, `triage` appends only new selector entries and keeps the
+existing rules intact. The generated YAML includes placeholder `reason` and `owner` fields so the
+team can review and fill them in before committing.
+
+Example suppression file:
+
+```yaml
+suppressions:
+  - attack_id: atk_create_pet_missing_body
+    issue: server_error
+    operation_id: createPet
+    method: POST
+    path: /pets
+    tags:
+      - pets
+      - write
+    reason: Known issue tracked in API backlog
+    owner: api-team
+    expires_on: 2026-06-30
 ```

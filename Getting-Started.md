@@ -78,3 +78,9 @@ Promote qualifying findings back into a reusable regression suite:
 ```bash
 knives-out promote results.json --attacks attacks.json --out regression-attacks.json
 ```
+
+Generate a review-ready suppressions file for known findings:
+
+```bash
+knives-out triage results.json --out .knives-out-ignore.yml
+```
