@@ -2,7 +2,7 @@
 
             Project wiki: [GitHub Wiki](https://github.com/keithwegner/knives-out/wiki)
 
-`knives-out` is a CLI for adversarial API testing from OpenAPI specs.
+`knives-out` is a CLI for adversarial API testing from API specs and observed traffic.
 
 It helps developers break their APIs on purpose before someone else does.
 
@@ -32,6 +32,21 @@ knives-out generate examples/openapi/petstore.yaml --out attacks.json
 knives-out generate examples/openapi/storefront.yaml --tag orders --out attacks.json
 knives-out generate examples/graphql/library.graphql --out graphql-attacks.json
 ```
+
+Learn a model from real traffic:
+
+```bash
+knives-out capture \
+  --target-base-url http://localhost:8000 \
+  --out capture.ndjson
+
+knives-out discover capture.ndjson --out learned-model.json
+knives-out inspect learned-model.json
+knives-out generate learned-model.json --out shadow-attacks.json
+```
+
+The learned model keeps auth material redacted, records confidence-scored workflows, and feeds the
+same replayable attack suite format as spec-driven generation.
 
 If your GraphQL endpoint is not `/graphql`, pass it during inspection or generation:
 

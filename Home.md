@@ -2,7 +2,7 @@
 
             Project wiki: [GitHub Wiki](https://github.com/keithwegner/knives-out/wiki)
 
-`knives-out` is a CLI for adversarial API testing from OpenAPI specs.
+`knives-out` is a CLI for adversarial API testing from API specs and observed traffic.
 
 It helps developers break their APIs on purpose before someone else does.
 
@@ -22,11 +22,14 @@ It helps developers break their APIs on purpose before someone else does.
 
             ## What it does
 
-            Given an OpenAPI or GraphQL schema, `knives-out` can:
+            Given an OpenAPI spec, GraphQL schema, or learned traffic model, `knives-out` can:
 
 - inspect the operations in the spec
+- capture redacted HTTP traffic through a local reverse proxy
+- discover a replayable learned API model from `capture.ndjson` or HAR files
 - generate replayable negative test cases
 - generate schema-aware mutation attacks from declared constraints
+- generate learned invariant attacks from observed producer/consumer workflows
 - optionally chain setup requests into replayable workflow attacks
 - generate GraphQL query and mutation attacks from SDL or introspection output
 - load built-in auth configs for common bearer-token and session-cookie flows
@@ -41,7 +44,7 @@ It helps developers break their APIs on purpose before someone else does.
 
 The initial focus is narrow by design:
 
-- OpenAPI and GraphQL input
+- OpenAPI, GraphQL, and learned HTTP input
 - replayable JSON artifacts
 - deterministic attack generation
 - CI-friendly output
@@ -63,6 +66,7 @@ The initial focus is narrow by design:
 - missing auth headers or query credentials when the spec declares security
 - opt-in setup-plus-terminal workflow attacks that reuse extracted response values
 - GraphQL variable type coercion, required-variable removal, and invalid enum values
+- learned missing-setup, stale-reference, and invalid lifecycle reuse attacks
 
 This is not a full fuzzing engine yet. It is a structured attack generator, runner, and CI gate.
 
