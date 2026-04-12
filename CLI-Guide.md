@@ -35,6 +35,14 @@ knives-out inspect examples/openapi/storefront.yaml \
   --path /draft-orders/{draftId}
 ```
 
+When you want to hand the inventory to CI or wrapper tooling, switch to JSON output:
+
+```bash
+knives-out inspect examples/openapi/storefront.yaml \
+  --tag orders \
+  --format json
+```
+
 ### `generate`
 
 Builds an `AttackSuite` JSON file from an OpenAPI document, GraphQL schema, or learned model.

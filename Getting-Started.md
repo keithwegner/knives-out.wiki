@@ -23,6 +23,7 @@ Inspect the sample specs:
 knives-out inspect examples/openapi/petstore.yaml
 knives-out inspect examples/openapi/storefront.yaml --tag orders
 knives-out inspect examples/graphql/library.graphql
+knives-out inspect examples/openapi/storefront.yaml --tag orders --format json
 ```
 
 Generate attacks:
