@@ -23,7 +23,6 @@ Inspect the sample specs:
 knives-out inspect examples/openapi/petstore.yaml
 knives-out inspect examples/openapi/storefront.yaml --tag orders
 knives-out inspect examples/graphql/library.graphql
-knives-out inspect examples/openapi/storefront.yaml --tag orders --format json
 ```
 
 Generate attacks:
@@ -122,6 +121,12 @@ Verify findings against the default CI policy:
 
 ```bash
 knives-out verify results.json
+```
+
+Generate a machine-readable summary for dashboards or CI annotations:
+
+```bash
+knives-out summary results.json --out summary.json
 ```
 
 Promote qualifying findings back into a reusable regression suite:

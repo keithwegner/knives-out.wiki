@@ -35,12 +35,10 @@ knives-out inspect examples/openapi/storefront.yaml \
   --path /draft-orders/{draftId}
 ```
 
-When you want to hand the inventory to CI or wrapper tooling, switch to JSON output:
+For machine-readable inspection output:
 
 ```bash
-knives-out inspect examples/openapi/storefront.yaml \
-  --tag orders \
-  --format json
+knives-out inspect examples/openapi/storefront.yaml --format json
 ```
 
 ### `generate`
