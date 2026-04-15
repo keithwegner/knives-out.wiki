@@ -136,6 +136,12 @@ Generate a machine-readable summary for dashboards or CI annotations:
 knives-out summary results.json --out summary.json
 ```
 
+Export active findings as SARIF for CI-native code scanning:
+
+```bash
+knives-out export results.json --format sarif --out results.sarif
+```
+
 Promote qualifying findings back into a reusable regression suite:
 
 ```bash

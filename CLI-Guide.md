@@ -180,6 +180,27 @@ findings separately. You can also point at another file explicitly with `--suppr
 When the run used `--profile-file`, the report includes a per-profile outcome table under each
 attack so you can compare status codes and issues by identity.
 
+### `export`
+
+Renders a machine-readable CI export from a results JSON file.
+
+```bash
+knives-out export results.json --format sarif --out results.sarif
+```
+
+You can include a prior `results.json` as a baseline to attach `new` vs `persisting` metadata and
+persisting delta details to the exported SARIF findings:
+
+```bash
+knives-out export results.json \
+  --format sarif \
+  --baseline previous-results.json \
+  --out results.sarif
+```
+
+`export` auto-loads `.knives-out-ignore.yml` when present and excludes suppressed findings by
+default, so CI-facing SARIF stays aligned with the rest of the review flow.
+
 ### `verify`
 
 Checks a results JSON file against a CI policy and exits non-zero when the policy fails.

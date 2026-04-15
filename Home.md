@@ -43,6 +43,7 @@ It helps developers break their APIs on purpose before someone else does.
 - run those attacks against a live base URL
 - produce a Markdown report that highlights suspicious outcomes
 - produce an HTML report with linked request and response artifacts
+- export SARIF findings for CI-native code-scanning review
 - verify findings for CI gating
 - promote qualifying findings back into a reusable regression suite
 - suppress or triage known findings so CI stays focused on active risk
