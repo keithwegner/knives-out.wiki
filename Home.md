@@ -1,6 +1,11 @@
 # knives-out
 
-            Project wiki: [GitHub Wiki](https://github.com/keithwegner/knives-out/wiki)
+            <p align="center">
+  <img src="docs/assets/knives-out-logo.svg" alt="knives-out logo" width="460">
+</p>
+
+
+Project wiki: [GitHub Wiki](https://github.com/keithwegner/knives-out/wiki)
 
 `knives-out` is a CLI for adversarial API testing from API specs and observed traffic.
 
