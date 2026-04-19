@@ -189,6 +189,32 @@ findings separately. You can also point at another file explicitly with `--suppr
 When the run used `--profile-file`, the report includes a per-profile outcome table under each
 attack so you can compare status codes and issues by identity.
 
+### `bundle`
+
+Creates a portable review bundle zip from a results file and optional review evidence.
+
+```bash
+knives-out bundle results.json --artifact-dir artifacts --out review-bundle.zip
+```
+
+You can also include a baseline results file, checked-in suppressions, and imported review
+defaults:
+
+```bash
+knives-out bundle results.json \
+  --baseline previous-results.json \
+  --artifact-dir artifacts \
+  --name "Staging review handoff" \
+  --min-severity medium \
+  --min-confidence low \
+  --out review-bundle.zip
+```
+
+The bundle zip always carries `manifest.json` plus `current/results.json`, and it adds
+`baseline/results.json`, `review/suppressions.yml`, and `artifacts/**` when you supply those
+inputs. Use **Import review bundle** on the home page to create a new review-only project in the
+workbench.
+
 ### `export`
 
 Renders a machine-readable CI export from a results JSON file.
