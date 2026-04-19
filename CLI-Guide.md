@@ -4,6 +4,15 @@
 
             ## CLI
 
+### `edition`
+
+Shows whether the running package is the MIT Free edition or a Pro extension has registered
+licensed capabilities.
+
+```bash
+knives-out edition --format json
+```
+
 ### `inspect`
 
 Shows a summary of operations discovered in an OpenAPI document, GraphQL schema, or learned model.
