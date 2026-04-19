@@ -140,6 +140,12 @@ Generate a machine-readable summary for dashboards or CI annotations:
 knives-out summary results.json --out summary.json
 ```
 
+Publish a compact Markdown summary in GitHub Actions:
+
+```bash
+knives-out summary results.json --format markdown >> "$GITHUB_STEP_SUMMARY"
+```
+
 Export active findings as SARIF for CI-native code scanning:
 
 ```bash
