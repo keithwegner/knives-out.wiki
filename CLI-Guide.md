@@ -215,6 +215,24 @@ The bundle zip always carries `manifest.json` plus `current/results.json`, and i
 inputs. Use **Import review bundle** on the home page to create a new review-only project in the
 workbench.
 
+### `inspect-bundle`
+
+Validates a portable review bundle zip and prints the import-ready manifest details.
+
+```bash
+knives-out inspect-bundle review-bundle.zip
+```
+
+Use JSON output when CI needs to gate or annotate the bundle handoff:
+
+```bash
+knives-out inspect-bundle review-bundle.zip --format json
+```
+
+The command reuses the same bundle validation as workbench import, including manifest version,
+required `current/results.json`, optional baseline and suppressions expectations, artifact path
+safety, and artifact counts.
+
 ### `export`
 
 Renders a machine-readable CI export from a results JSON file.
