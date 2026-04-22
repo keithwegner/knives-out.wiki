@@ -233,6 +233,23 @@ The command reuses the same bundle validation as workbench import, including man
 required `current/results.json`, optional baseline and suppressions expectations, artifact path
 safety, and artifact counts.
 
+### `inspect-snapshot`
+
+Validates a portable project snapshot zip and prints the import-ready manifest details.
+
+```bash
+knives-out inspect-snapshot project-snapshot.zip
+```
+
+Use JSON output when CI needs to gate or annotate a snapshot artifact:
+
+```bash
+knives-out inspect-snapshot project-snapshot.zip --format json
+```
+
+The command reuses the same snapshot validation as workbench import, including manifest version,
+project/job consistency, expected result and artifact counts, and artifact path safety.
+
 ### `export`
 
 Renders a machine-readable CI export from a results JSON file.
